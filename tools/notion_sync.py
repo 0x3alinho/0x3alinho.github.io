@@ -135,9 +135,15 @@ def main():
             continue
         date = publish_date(page, properties)
         slug = slugify(prop_text(properties, "Slug").strip() or title)
-        suffix = page["id"].replace("-", "")[:8]
-        path = os.path.join("_posts", f"{date:%Y-%m-%d}-{slug}-{suffix}.md")
-        front = ["---", f"title: {yaml_quote(title)}", f"date: {date:%Y-%m-%d %H:%M:%S} +0000"]
+        suffix = page["id"].replace("-", "")[:12]
+        created = dt.datetime.fromisoformat(page["created_time"].replace("Z", "+00:00"))
+        path = os.path.join("_posts", f"{created:%Y-%m-%d}-notion-{suffix}.md")
+        front = [
+            "---",
+            f"title: {yaml_quote(title)}",
+            f"date: {date:%Y-%m-%d %H:%M:%S} +0000",
+            f"permalink: {yaml_quote('/posts/' + slug + '/')}",
+        ]
         category = prop_select(properties, "Category")
         tags = prop_tags(properties, "Tags")
         if category: front.append("categories: [" + yaml_quote(category) + "]")
