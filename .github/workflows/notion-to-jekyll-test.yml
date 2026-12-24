@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 0
 
       - name: Synchronize Notion posts
-        uses: whatasame/notion-to-jekyll@v0
+        uses: whatasame/notion-to-jekyll@v0.4.0
         env:
           INPUT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
