@@ -1,0 +1,27 @@
+name: Notion to Jekyll
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notion-to-jekyll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Synchronize Notion posts
+        uses: whatasame/notion-to-jekyll@v0.4.0
+        env:
+          INPUT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          notion_api_key: ${{ secrets.NOTION_API_KEY }}
+          notion_database_id: ${{ secrets.NOTION_DATABASE_ID }}
+          post_dir: _posts
+          post_layout: post
+          commit_message: "Sync posts from Notion"
